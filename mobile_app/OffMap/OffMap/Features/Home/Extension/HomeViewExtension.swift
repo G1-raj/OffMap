@@ -7,7 +7,76 @@
 
 import SwiftUI
 
+//UI-Elements
 extension HomeView {
+    
+    var banner: some View {
+        ZStack(alignment: .bottomLeading) {
+
+            // Background image
+            AsyncImage(url: URL(string: bannerImage)) { phase in
+                switch phase {
+                case .empty:
+                    ProgressView()
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+
+                case .success(let image):
+                    image
+                        .resizable()
+                        .scaledToFill()
+
+                case .failure:
+                    Image(systemName: "photo")
+                        .foregroundStyle(.secondary)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+
+                @unknown default:
+                    EmptyView()
+                }
+            }
+            .frame(maxWidth: .infinity)
+            .frame(height: 240)
+            .clipped()
+
+            // Gradient overlay
+            LinearGradient(
+                colors: [
+                    .clear,
+                    .black.opacity(0.25),
+                    .black.opacity(0.75)
+                ],
+                startPoint: .top,
+                endPoint: .bottom
+            )
+
+            // Banner content
+            VStack(alignment: .leading, spacing: 8) {
+
+                Text("EXPLORE THE EXTRAORDINARY")
+                    .font(.caption)
+                    .fontWeight(.semibold)
+                    .tracking(2)
+                    .foregroundStyle(.white.opacity(0.85))
+
+                Text("Discover the\nReal India.")
+                    .font(.system(size: 32, weight: .bold))
+                    .foregroundStyle(.white)
+                    .fixedSize(horizontal: false, vertical: true)
+
+                Text("Find places worth remembering.")
+                    .font(.subheadline)
+                    .foregroundStyle(.white.opacity(0.9))
+                
+                CustomButton(title: "Explore India") {
+                    
+                }
+            }
+            .padding(24)
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .frame(height: 240)
+        .clipped()
+    }
     
     var exploreCategory: some View {
         VStack(spacing: 8) {
@@ -34,6 +103,7 @@ extension HomeView {
                 LazyHStack(spacing: 12) {
                     ForEach(stateData) { state in
                         stateCard(state: state)
+                        
                     }
                 }
             }
@@ -144,5 +214,70 @@ extension HomeView {
         .onTapGesture {
             state.onTap()
         }
+    }
+}
+
+//DATA
+extension HomeView {
+    var categoryData: [CategoryCardData] {
+        [
+            CategoryCardData(
+                icon: "house",
+                title: "Popular \nSpots",
+                onTap: {}
+            ),
+            
+            CategoryCardData(
+                icon: "mountain.2",
+                title: "Hidden \nGems",
+                onTap: {}
+            ),
+            
+            CategoryCardData(
+                icon: "sun.max",
+                title: "Spiritual \nPlaces",
+                onTap: {}
+            ),
+            
+            CategoryCardData(
+                icon: "leaf",
+                title: "Nature &\nWildlife",
+                onTap: {}
+            )
+        ]
+    }
+    
+    var stateData: [StateCardData] {
+        [
+            StateCardData(
+                backgroundImage: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSCXA4c3bHVnVEozJAqszkKpAy0P8ZrXYoEK1mEf3l5ew&s=10",
+                state: "Rajasthan",
+                onTap: {}
+            ),
+            
+            StateCardData(
+                backgroundImage: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSoxdMizZx9GzMoOVNnqc2W8WyuM0EjlycF4uY0zImwf-jTuhL5l_RiDxAa&s=10",
+                state: "Kerla",
+                onTap: {}
+            ),
+            
+            StateCardData(
+                backgroundImage: "https://cpjlcwamma.cloudimg.io/wp-content/uploads/2026/07/North-Goa-scene.png?width=1180&height=600&func=boundmin&force_format=webp&q=80",
+                state: "Goa",
+                onTap: {}
+            ),
+            
+            StateCardData(
+                backgroundImage: "https://media.assettype.com/outlooktraveller/2024-04/5aae0250-e73c-46d5-bb6d-bd7dcab5419e/shutterstock_1483677443.jpg",
+                state: "Uttarakhan",
+                onTap: {}
+            ),
+            
+            StateCardData(
+                backgroundImage: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT0R2cV3pgjGvGa64kB4Q9lSBlEqmGUS7zX1mZzgkrBjA6PlKDt68JWshY&s=10",
+                state: "Jammu & \nKashmir",
+                onTap: {}
+            ),
+        ]
     }
 }
